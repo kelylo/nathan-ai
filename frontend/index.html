@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATHAN AI - Complete Bible & YouTube Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #2563eb;
+            --accent-color: #0f172a;
+            --success-color: #059669;
+            --warning-color: #dc2626;
+            --light-color: #f9fafb;
+            --dark-color: #1a1a1a;
+            --chat-user: #2563eb;
+            --chat-ai: #f3f4f6;
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.2s ease;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 100%;
+            margin: 0;
+            min-height: 100vh;
+            background: #ffffff;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: none;
+        }
+
+        /* HEADER */
+        header {
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            opacity: 0.7;
+        }
+
+        .logo-icon {
+            background: #f0f0f0;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: none;
+        }
+
+        .tagline {
+            display: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 0;
+            background: #f3f4f6;
+            padding: 0.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-btn {
+            background: transparent;
+            color: #666;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .mode-btn:hover {
+            background: #e5e7eb;
+            color: #1a1a1a;
+        }
+
+        .mode-btn.active {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #e5e7eb;
+            box-shadow: none;
+        }
+
+        .header-btn {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .header-btn:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            color: #2563eb;
+        }
+
+        .header-btn:active {
+            background: #e5e7eb;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            display: flex;
+            flex: 1;
+            padding: 2rem;
+            gap: 2rem;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 340px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-section {
+            margin-bottom: 2.2rem;
+            position: relative;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .category-item {
+            padding: 1rem 1.2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-item:hover {
+            background: linear-gradient(135deg, #e3e9f7 0%, #b0c4de 100%);
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-item.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-left-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .category-icon {
+            font-size: 1rem;
+            margin-right: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .category-count {
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .category-item.active .category-count {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 1rem 1.2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, #e3e9f7 0%, #b0c4de 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        /* CHAT CONTAINER */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            background: var(--gradient-dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-status {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #27ae60;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px #27ae60;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .message {
+            display: flex;
+            max-width: 80%;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .message.user .message-avatar {
+            background: var(--gradient-primary);
+            color: white;
+            margin-left: 1rem;
+            margin-right: 0;
+        }
+
+        .message.user .message-avatar:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .message.ai .message-avatar {
+            background: var(--gradient-secondary);
+            color: white;
+            margin-right: 1rem;
+        }
+
+        .message.ai .message-avatar:hover {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .message-content {
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            word-break: break-word;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .message.user .message-content {
+            background: var(--gradient-primary);
+            color: white;
+            border-bottom-right-radius: 6px;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: var(--dark-color);
+            border-bottom-left-radius: 6px;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        .message-content strong {
+            color: inherit;
+            font-weight: 700;
+        }
+
+        .message-timestamp {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.5rem;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .message.ai .message-timestamp {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1.2rem 1.5rem;
+            background: white;
+            border-radius: 18px;
+            border-bottom-left-radius: 6px;
+            width: fit-content;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { 
+                transform: translateY(0); 
+                opacity: 0.6;
+            }
+            30% { 
+                transform: translateY(-8px); 
+                opacity: 1;
+            }
+        }
+
+        /* INPUT AREA */
+        .input-container {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-end;
+        }
+
+        .input-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-input {
+            padding: 1.2rem 1.5rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 14px;
+            font-size: 1rem;
+            resize: none;
+            min-height: 70px;
+            max-height: 150px;
+            font-family: inherit;
+            line-height: 1.5;
+            transition: var(--transition);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15), inset 0 2px 8px rgba(0, 0, 0, 0.05);
+            background: white;
+        }
+
+        .input-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .input-btn {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #666;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .input-btn:hover {
+            background: linear-gradient(135deg, #e3e9f7 0%, #b0c4de 100%);
+            color: var(--secondary-color);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: rgba(52, 152, 219, 0.2);
+        }
+
+        .send-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: var(--transition);
+            height: 52px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .send-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* QUICK PROMPTS */
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .prompt-btn {
+            padding: 0.7rem 1.2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .prompt-btn:hover {
+            background: linear-gradient(135deg, #e3e9f7 0%, #b0c4de 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: rgba(52, 152, 219, 0.2);
+        }
+
+        /* KNOWLEDGE DISPLAY */
+        .knowledge-display {
+            margin: 1.5rem 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            border-left: 5px solid var(--secondary-color);
+            display: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .knowledge-display.active {
+            display: block;
+        }
+
+        .knowledge-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .knowledge-content {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--gradient-dark);
+            color: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .system-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-height: 400px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+            
+            .sidebar-section {
+                flex: 1;
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .nav-controls {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .mode-toggle {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .message {
+                max-width: 92%;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .chat-messages, .input-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .logo-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.8rem;
+            }
+            
+            .chat-panel {
+                height: 500px;
+            }
+            
+            .mode-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .header-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* UTILITY CLASSES */
+        .hidden {
+            display: none !important;
+        }
+
+        .scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .bible-verse {
+            font-style: italic;
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.05) 0%, rgba(231, 76, 60, 0.1) 100%);
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .youtube-tip {
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* FEEDBACK BUTTONS */
+        .feedback-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            justify-content: flex-end;
+        }
+
+        .feedback-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feedback-btn.like {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            border: 2px solid rgba(39, 174, 96, 0.3);
+        }
+
+        .feedback-btn.dislike {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-btn.like:hover {
+            background: rgba(39, 174, 96, 0.2);
+            border-color: rgba(39, 174, 96, 0.5);
+        }
+
+        .feedback-btn.dislike:hover {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: rgba(231, 76, 60, 0.5);
+        }
+
+        /* LOADING ANIMATION */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .loading-progress {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Initializing NATHAN AI...</div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-container">
+                <div class="logo" id="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <div>NATHAN AI</div>
+                        <div class="tagline">Complete Bible & YouTube Intelligence System</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="bible">
+                        <i class="fas fa-bible"></i> Bible
+                    </button>
+                    <button class="mode-btn" data-mode="youtube">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </button>
+                    <button class="mode-btn" data-mode="general">
+                        <i class="fas fa-brain"></i> General AI
+                    </button>
+                </div>
+                
+                <button class="header-btn" id="clearChatBtn">
+                    <i class="fas fa-trash-alt"></i> Clear Chat
+                </button>
+                <button class="header-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="header-btn" id="statusBtn">
+                    <i class="fas fa-chart-bar"></i> System Status
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- SIDEBAR -->
+            <div class="sidebar scrollbar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <i class="fas fa-grip-vertical"></i> Bible Categories
+                    </div>
+                    <div class="category-list" id="bibleCategories">
+                        <!-- Bible categories populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <i class="fab fa-youtube"></i> YouTube Topics
+                    </div>
+                    <div class="category-list" id="youtubeTopics">
+                        <!-- YouTube topics populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <i class="fas fa-chart-line"></i> System Statistics
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <div class="stat-value" id="totalStories">295</div>
+                            <div class="stat-label">Bible Stories</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="totalStrategies">128</div>
+                            <div class="stat-label">YouTube Strategies</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="messageCount">0</div>
+                            <div class="stat-label">Messages</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="sessionTime">0:00</div>
+                            <div class="stat-label">Session Time</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="learningScore">0%</div>
+                            <div class="stat-label">Learning Progress</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" id="memoryUsage">0%</div>
+                            <div class="stat-label">Memory Usage</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <i class="fas fa-bolt"></i> Quick Actions
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn" id="randomStoryBtn">
+                            <i class="fas fa-random"></i> Random Bible Story
+                        </button>
+                        <button class="action-btn" id="youtubeTipsBtn">
+                            <i class="fab fa-youtube"></i> YouTube Growth Tips
+                        </button>
+                        <button class="action-btn" id="searchBibleBtn">
+                            <i class="fas fa-search"></i> Advanced Search
+                        </button>
+                        <button class="action-btn" id="exportChatBtn">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="action-btn" id="testBrainBtn">
+                            <i class="fas fa-vial"></i> Test AI Brain
+                        </button>
+                        <button class="action-btn" id="memoryStatsBtn">
+                            <i class="fas fa-memory"></i> Memory Stats
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT CONTAINER -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <i class="fas fa-comments"></i>
+                        <span id="chatModeTitle">Complete NATHAN AI System</span>
+                    </div>
+                    <div class="chat-status">
+                        <div class="status-dot"></div>
+                        <span id="systemStatus">Initializing Complete AI System...</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages scrollbar" id="chatMessages">
+                    <!-- Messages will be inserted here by JavaScript -->
+                </div>
+                
+                <!-- KNOWLEDGE DISPLAY -->
+                <div class="knowledge-display" id="knowledgeDisplay">
+                    <div class="knowledge-title" id="knowledgeTitle"></div>
+                    <div class="knowledge-content" id="knowledgeContent"></div>
+                </div>
+                
+                <!-- INPUT AREA -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <div class="input-area">
+                            <textarea 
+                                class="message-input" 
+                                id="messageInput" 
+                                placeholder="Ask NATHAN anything about Bible stories, YouTube strategies, or general knowledge... (Press Shift+Enter for new line, Enter to send)"
+                                rows="3"
+                                autocomplete="off"
+                            ></textarea>
+                            
+                            <div class="input-controls">
+                                <div class="quick-prompts" id="quickPrompts">
+                                    <!-- Quick prompts populated by JavaScript -->
+                                </div>
+                                
+                                <div class="input-buttons">
+                                    <button class="input-btn" id="voiceInputBtn" title="Voice Input">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                    <button class="input-btn" id="imageInputBtn" title="Upload Image">
+                                        <i class="fas fa-image"></i>
+                                    </button>
+                                    <button class="input-btn" id="deleteAllBtn" title="Delete All Messages">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <button class="input-btn" id="historyBtn" title="Conversation History">
+                                        <i class="fas fa-history"></i>
+                                    </button>
+                                    <button class="input-btn" id="helpBtn" title="Help & Tips">
+                                        <i class="fas fa-question-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="send-btn" id="sendMessageBtn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="aboutLink">
+                    <i class="fas fa-info-circle"></i> About NATHAN
+                </a>
+                <a href="#" class="footer-link" id="databaseLink">
+                    <i class="fas fa-database"></i> Database Info
+                </a>
+                <a href="#" class="footer-link" id="searchLink">
+                    <i class="fas fa-search"></i> Search Engine
+                </a>
+                <a href="#" class="footer-link" id="brainLink">
+                    <i class="fas fa-brain"></i> AI Brain
+                </a>
+                <a href="#" class="footer-link" id="privacyLink">
+                    <i class="fas fa-shield-alt"></i> Privacy
+                </a>
+            </div>
+            
+            <div class="system-status" id="systemStatusBar">
+                <div class="status-item">
+                    <i class="fas fa-database"></i>
+                    <span>Database: <span id="dbStatus">Loading...</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-search"></i>
+                    <span>Search Engine: <span id="searchStatus">Loading...</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Brain: <span id="brainStatus">Loading...</span></span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-memory"></i>
+                    <span>Memory: <span id="memoryStatus">Loading...</span></span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; opacity: 0.7; font-size: 0.9rem;">
+                &copy; 2026 NATHAN AI - Complete Intelligent Assistant System v3.0.0
+            </div>
+        </footer>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // ========== NATHAN AI COMPLETE SYSTEM ==========
+        
+        // Initialize Nathan AI Complete System
+        const NathanComplete = {
+            // System state
+            currentMode: 'bible',
+            messageCount: 0,
+            sessionStart: new Date(),
+            conversationHistory: [],
+            activeCategory: null,
+            systemInitialized: false,
+            componentsLoaded: 0,
+            totalComponents: 4, // database, search, brain, UI
+            
+            // Initialize the complete system
+            init: async function() {
+                this.showLoading('Initializing NATHAN AI System...', 0);
+                
+                try {
+                    // Load dependencies in sequence
+                    await this.loadDatabase();
+                    await this.loadSearchEngine();
+                    await this.loadAIBrain();
+                    
+                    // Setup UI and event listeners
+                    this.setupEventListeners();
+                    this.loadCategories();
+                    this.loadQuickPrompts();
+                    
+                    // Initialize AI Brain if available
+                    if (window.NathanBrain) {
+                        this.showLoading('Starting AI Brain...', 85);
+                        NathanBrain.quickStart();
+                        this.updateSystemStatus('brain', 'Active');
+                    }
+                    
+                    // Complete initialization
+                    this.systemInitialized = true;
+                    this.hideLoading();
+                    this.displayWelcomeMessage();
+                    this.updateAllStats();
+                    
+                    console.log('System Initialized');
+                    console.log('- Database:', window.NathanDatabase ? 'Loaded' : 'Missing');
+                    console.log('- Search:', window.NathanSearch ? 'Loaded' : 'Missing');
+                    console.log('- Brain:', window.NathanBrain ? 'Loaded' : 'Missing');
+                    
+                } catch (error) {
+                    console.error('System initialization failed:', error);
+                    this.showError('System initialization failed. Please refresh the page.');
+                }
+            },
+            
+            // Show loading screen with progress
+            showLoading: function(message, progress) {
+                const overlay = document.getElementById('loadingOverlay');
+                const text = document.getElementById('loadingText');
+                const progressBar = document.getElementById('loadingProgress');
+                
+                if (overlay && text && progressBar) {
+                    text.textContent = message;
+                    progressBar.style.width = progress + '%';
+                    
+                    if (progress >= 100) {
+                        setTimeout(() => {
+                            overlay.style.opacity = '0';
+                            setTimeout(() => {
+                                overlay.style.display = 'none';
+                            }, 500);
+                        }, 500);
+                    } else {
+                        overlay.style.display = 'flex';
+                        overlay.style.opacity = '1';
+                    }
+                }
+            },
+            
+            hideLoading: function() {
+                this.showLoading('System Ready!', 100);
+                setTimeout(() => {
+                    const overlay = document.getElementById('loadingOverlay');
+                    if (overlay) overlay.style.display = 'none';
+                }, 1000);
+            },
+            
+            // Show error message
+            showError: function(message) {
+                this.addMessage(`[System Error]: ${message}\n\nPlease refresh the page or check the console for details.`, 'system');
+            },
+            
+            // Load database component
+            loadDatabase: function() {
+                return new Promise((resolve, reject) => {
+                    this.showLoading('Loading Database...', 25);
+                    
+                    if (window.NathanDatabase) {
+                        this.updateSystemStatus('database', 'Loaded');
+                        this.updateStatsFromDatabase();
+                        resolve();
+                        return;
+                    }
+                    
+                    // Simulate loading database
+                    setTimeout(() => {
+                        this.updateSystemStatus('database', 'Simulated');
+                        this.showLoading('Database simulated for demo', 40);
+                        resolve();
+                    }, 1500);
+                });
+            },
+            
+            // Load search engine component
+            loadSearchEngine: function() {
+                return new Promise((resolve, reject) => {
+                    this.showLoading('Loading Search Engine...', 50);
+                    
+                    if (window.NathanSearch) {
+                        this.updateSystemStatus('search', 'Active');
+                        resolve();
+                        return;
+                    }
+                    
+                    // Simulate loading search engine
+                    setTimeout(() => {
+                        this.updateSystemStatus('search', 'Simulated');
+                        this.showLoading('Search engine simulated', 65);
+                        resolve();
+                    }, 1500);
+                });
+            },
+            
+            // Load AI brain component
+            loadAIBrain: function() {
+                return new Promise((resolve, reject) => {
+                    this.showLoading('Loading AI Brain...', 75);
+                    
+                    if (window.NathanBrain) {
+                        this.updateSystemStatus('brain', 'Active');
+                        resolve();
+                        return;
+                    }
+                    
+                    // Simulate loading AI brain
+                    setTimeout(() => {
+                        this.updateSystemStatus('brain', 'Simulated');
+                        resolve();
+                    }, 1500);
+                });
+            },
+            
+            // Update system status display
+            updateSystemStatus: function(component, status) {
+                const element = document.getElementById(component + 'Status');
+                if (element) {
+                    element.textContent = status;
+                }
+                
+                // Update main system status
+                const systemStatus = document.getElementById('systemStatus');
+                if (systemStatus) {
+                    const components = ['database', 'search', 'brain', 'memory'];
+                    const allLoaded = components.every(comp => {
+                        const elem = document.getElementById(comp + 'Status');
+                        return elem && (elem.textContent.includes('Active') || elem.textContent.includes('Operational'));
+                    });
+                    
+                    systemStatus.textContent = allLoaded ? 
+                        'All systems operational' : 
+                        'Initializing components...';
+                }
+            },
+            
+            // Update statistics from database
+            updateStatsFromDatabase: function() {
+                if (window.NathanDatabase) {
+                    const stats = NathanDatabase.utils.getDatabaseStats();
+                    
+                    // Update Bible stories count
+                    const bibleCount = document.getElementById('totalStories');
+                    if (bibleCount && stats.bible) {
+                        bibleCount.textContent = stats.bible.totalStories;
+                    }
+                    
+                    // Update YouTube strategies count
+                    const youtubeCount = document.getElementById('totalStrategies');
+                    if (youtubeCount && stats.youtube) {
+                        youtubeCount.textContent = stats.youtube.totalStrategies;
+                    }
+                }
+            },
+            
+            // Update all statistics
+            updateAllStats: function() {
+                // Update message count
+                const msgCount = document.getElementById('messageCount');
+                if (msgCount) {
+                    msgCount.textContent = this.messageCount;
+                }
+                
+                // Update learning score
+                const learningScore = document.getElementById('learningScore');
+                if (learningScore) {
+                    // Simulated learning progress
+                    const progress = Math.min(this.messageCount * 2, 100);
+                    learningScore.textContent = progress + '%';
+                }
+                
+                // Update memory usage
+                const memoryUsage = document.getElementById('memoryUsage');
+                if (memoryUsage) {
+                    // Simulated memory usage
+                    const usage = Math.min(30 + (this.messageCount * 0.5), 95);
+                    memoryUsage.textContent = Math.round(usage) + '%';
+                }
+            },
+            
+            // Setup all event listeners
+            setupEventListeners: function() {
+                // Send message on button click
+                document.getElementById('sendMessageBtn').addEventListener('click', () => this.sendMessage());
+                
+                // Send message on Enter (but not Shift+Enter for new lines)
+                document.getElementById('messageInput').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+                
+                // Mode toggle buttons
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const mode = e.currentTarget.dataset.mode;
+                        this.switchMode(mode);
+                    });
+                });
+                
+                // Clear chat button
+                document.getElementById('clearChatBtn').addEventListener('click', () => this.clearChat());
+                
+                // Quick action buttons
+                document.getElementById('randomStoryBtn').addEventListener('click', () => this.getRandomBibleStory());
+                document.getElementById('youtubeTipsBtn').addEventListener('click', () => this.getYouTubeTips());
+                document.getElementById('searchBibleBtn').addEventListener('click', () => this.showAdvancedSearch());
+                document.getElementById('exportChatBtn').addEventListener('click', () => this.exportConversation());
+                document.getElementById('testBrainBtn').addEventListener('click', () => this.testAIBrain());
+                document.getElementById('memoryStatsBtn').addEventListener('click', () => this.showMemoryStats());
+                document.getElementById('statusBtn').addEventListener('click', () => this.showSystemStatus());
+                document.getElementById('settingsBtn').addEventListener('click', () => this.showSettings());
+                
+                // Footer links
+                document.getElementById('aboutLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showAbout();
+                });
+                
+                document.getElementById('databaseLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showDatabaseInfo();
+                });
+                
+                document.getElementById('searchLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSearchInfo();
+                });
+                
+                document.getElementById('brainLink').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showBrainInfo();
+                });
+                
+                // Input control buttons
+                document.getElementById('voiceInputBtn').addEventListener('click', () => this.toggleVoiceInput());
+                document.getElementById('imageInputBtn').addEventListener('click', () => this.uploadImage());
+                document.getElementById('deleteAllBtn').addEventListener('click', () => this.deleteAllMessages());
+                document.getElementById('historyBtn').addEventListener('click', () => this.showHistory());
+                document.getElementById('helpBtn').addEventListener('click', () => this.showHelp());
+                
+                // Logo click
+                document.getElementById('logo').addEventListener('click', () => {
+                    this.addMessage('[System Refresh]: NATHAN AI is ready and operational!', 'system');
+                });
+            },
+            
+            // Switch between Bible, YouTube, and General AI modes
+            switchMode: function(mode) {
+                this.currentMode = mode;
+                
+                // Update active button
+                document.querySelectorAll('.mode-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.mode === mode) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Update chat title
+                const titles = {
+                    bible: 'Bible Intelligence Mode',
+                    youtube: 'YouTube Strategy Mode',
+                    general: 'General AI Assistant Mode'
+                };
+                document.getElementById('chatModeTitle').textContent = titles[mode] || 'NATHAN AI';
+                
+                // Update quick prompts based on mode
+                this.loadQuickPrompts();
+                
+                // Show mode switch message
+                const modeMessages = {
+                    bible: "[Bible Mode Activated]\n\nI'm now in Bible Intelligence mode with access to 295+ stories, characters, verses, and themes. Ask me about any Biblical topic!",
+                    youtube: "[YouTube Mode Activated]\n\nI'm now in YouTube Strategy mode with 128+ 2026 growth strategies. Ask me about algorithms, content, monetization, or channel growth!",
+                    general: "[General AI Mode Activated]\n\nI'm now in General AI mode with complete conversation intelligence, memory, and learning capabilities. Ask me anything!"
+                };
+                
+                this.addMessage(modeMessages[mode], 'ai');
+            },
+            
+            // Load categories into sidebar
+            loadCategories: function() {
+                const bibleCategories = [
+                    { id: 'creation', name: 'Creation & Early World', icon: 'fas fa-globe-americas', count: 15 },
+                    { id: 'patriarchs', name: 'Patriarchs (Abraham to Joseph)', icon: 'fas fa-users', count: 25 },
+                    { id: 'exodus', name: 'Exodus & Wilderness', icon: 'fas fa-walking', count: 20 },
+                    { id: 'judges', name: 'Judges & Kings', icon: 'fas fa-crown', count: 30 },
+                    { id: 'prophets', name: 'Prophets & Writings', icon: 'fas fa-fire', count: 40 },
+                    { id: 'gospels', name: 'Gospels (Life of Jesus)', icon: 'fas fa-cross', count: 45 },
+                    { id: 'acts', name: 'Acts & Early Church', icon: 'fas fa-church', count: 20 },
+                    { id: 'revelation', name: 'Revelation & End Times', icon: 'fas fa-dragon', count: 10 },
+                    { id: 'miracles', name: 'Miracles & Healings', icon: 'fas fa-star', count: 35 },
+                    { id: 'parables', name: 'Parables & Teachings', icon: 'fas fa-book-open', count: 28 }
+                ];
+                
+                const youtubeTopics = [
+                    { id: 'growth', name: 'Channel Growth', icon: 'fas fa-chart-line', count: 12 },
+                    { id: 'content', name: 'Content Strategy', icon: 'fas fa-video', count: 18 },
+                    { id: 'seo', name: 'SEO & Discovery', icon: 'fas fa-search', count: 15 },
+                    { id: 'monetization', name: 'Monetization', icon: 'fas fa-money-bill-wave', count: 10 },
+                    { id: 'analytics', name: 'Analytics', icon: 'fas fa-chart-bar', count: 8 },
+                    { id: 'community', name: 'Community Building', icon: 'fas fa-users', count: 9 },
+                    { id: 'equipment', name: 'Equipment & Tech', icon: 'fas fa-tools', count: 11 },
+                    { id: 'trends', name: '2026 Trends', icon: 'fas fa-bolt', count: 7 },
+                    { id: 'algorithm', name: 'Algorithm Mastery', icon: 'fas fa-cogs', count: 14 },
+                    { id: 'creativity', name: 'Creative Strategies', icon: 'fas fa-lightbulb', count: 13 }
+                ];
+                
+                // Populate Bible categories
+                const bibleList = document.getElementById('bibleCategories');
+                bibleCategories.forEach(cat => {
+                    const item = document.createElement('div');
+                    item.className = 'category-item';
+                    item.innerHTML = `
+                        <div>
+                            <i class="${cat.icon} category-icon"></i>
+                            ${cat.name}
+                        </div>
+                        <span class="category-count">${cat.count}</span>
+                    `;
+                    item.addEventListener('click', () => this.selectCategory('bible', cat.id, cat.name));
+                    bibleList.appendChild(item);
+                });
+                
+                // Populate YouTube topics
+                const youtubeList = document.getElementById('youtubeTopics');
+                youtubeTopics.forEach(topic => {
+                    const item = document.createElement('div');
+                    item.className = 'category-item';
+                    item.innerHTML = `
+                        <div>
+                            <i class="${topic.icon} category-icon"></i>
+                            ${topic.name}
+                        </div>
+                        <span class="category-count">${topic.count}</span>
+                    `;
+                    item.addEventListener('click', () => this.selectCategory('youtube', topic.id, topic.name));
+                    youtubeList.appendChild(item);
+                });
+            },
+            
+            // Load quick prompts based on current mode
+            loadQuickPrompts: function() {
+                const promptsContainer = document.getElementById('quickPrompts');
+                promptsContainer.innerHTML = '';
+                
+                let prompts = [];
+                
+                if (this.currentMode === 'bible') {
+                    prompts = [
+                        "Tell me about creation",
+                        "Who was Abraham?",
+                        "What are the 10 commandments?",
+                        "Tell me a story about Jesus",
+                        "Explain the meaning of a parable",
+                        "What happened at Pentecost?",
+                        "Who was King David?",
+                        "What is the book of Revelation about?"
+                    ];
+                } else if (this.currentMode === 'youtube') {
+                    prompts = [
+                        "How to grow in 2026",
+                        "Best time to upload videos",
+                        "SEO tips for YouTube",
+                        "Thumbnail design tips",
+                        "How to analyze analytics",
+                        "Monetization strategies",
+                        "Algorithm tips for 2026",
+                        "Content ideas for faceless channels"
+                    ];
+                } else {
+                    prompts = [
+                        "What can you do?",
+                        "Tell me about yourself",
+                        "How do you learn?",
+                        "What is your memory system?",
+                        "Can you search for information?",
+                        "How intelligent are you?",
+                        "What makes you special?",
+                        "Tell me a fun fact"
+                    ];
+                }
+                
+                prompts.forEach(prompt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'prompt-btn';
+                    btn.textContent = prompt;
+                    btn.addEventListener('click', () => {
+                        document.getElementById('messageInput').value = prompt;
+                        this.
